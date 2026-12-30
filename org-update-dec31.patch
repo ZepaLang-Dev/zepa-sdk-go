@@ -1,0 +1,79 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 665d282..4930f89 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,10 +1,10 @@
+-## 0.3.0
++# Changelog
++
++## 0.3.0 — Unreleased (pending v0.3.0 tag, as of 2026-12-31)
+ 
+ - Requires/downloads Zepa v2.14.0 (Linux + Windows; macOS pending).
+ - New CLI surface: pkg search/info/outdated/update/doctor, web, db, new.
+ 
+-# Changelog
+-
+ ## 0.2.0
+ - Renamed Zap → Zepa: module `github.com/ZepaLang-Dev/zepa-sdk-go`,
+   package `zepa`, default binary `zepa` (`.zp` unchanged), diagnostic
+diff --git a/PUBLISH.md b/PUBLISH.md
+index 4f059df..b4faf33 100644
+--- a/PUBLISH.md
++++ b/PUBLISH.md
+@@ -1,18 +1,15 @@
+ # Publish plan — zepa-sdk-go v0.3.0
+ 
+-Go has no registry upload: publishing = pushing this tree to
+-`github.com/ZepaLang-Dev/zepa-sdk-go` (main) and tagging `v0.3.0`.
+-The module proxy (proxy.golang.org) and pkg.go.dev pick it up on
+-first `go get`.
++Go has no registry upload: publishing = tagging `v0.3.0` on
++`github.com/ZepaLang-Dev/zepa-sdk-go` main (which already carries
++0.3.0). The module proxy (proxy.golang.org) latest is v0.2.0 today;
++it and pkg.go.dev pick up v0.3.0 on first `go get` after the tag.
+ 
+ ## Steps (Browser / GitHub web UI, per standing rule)
+-1. Upload tree preserving paths: root (`go.mod`, README, CHANGELOG,
+-   LICENSE, PUBLISH.md), `zepa/` (client.go, agent.go, zepa_test.go),
+-   `examples/main.go`, `.github/workflows/ci.yml`.
+-   Note: web upload loses exec bits — no file here needs one.
++1. Push any pending doc fixes to main via Browser web UI (tree is
++   already on main; web upload loses exec bits — no file here needs one).
+ 2. Wait for CI (`.github/workflows/ci.yml`: gofmt check, `go vet`,
+-   `go test ./...`) green on main. This is the first real compile —
+-   the prep VM had no Go toolchain, so do not tag before CI passes.
++   `go test ./...`) green on main before tagging.
+ 3. Create release/tag `v0.3.0` on that main commit (GitHub Releases
+    UI), notes from CHANGELOG 0.3.0. Never move the tag afterwards.
+ 4. Verify from a clean module:
+diff --git a/README.md b/README.md
+index 5416569..7072b32 100644
+--- a/README.md
++++ b/README.md
+@@ -4,7 +4,8 @@ Zero-dependency Go (>=1.22) SDK for the
+ [Zepa](https://zepalang-dev.github.io/Zepa-Docs/) programming language:
+ CLI client with structured JSON diagnostics + AI-agent tool SDK.
+ 
+-Status: v0.3.0. Requires a `zepa` binary on PATH (or set
++Status: repo main is v0.3.0, pending tag — the Go module proxy latest
++is v0.2.0 (see Install). Requires a `zepa` binary on PATH (or set
+ `Client.Binary`) — download Zepa v2.14.0 from
+ https://github.com/hidecard/zepa/releases/tag/v2.14.0 or build from
+ source. Honest status: the shipped CLI is still the Rust reference
+@@ -15,10 +16,15 @@ native `[permissions]` enforcement is a later increment.
+ 
+ ## Install
+ 
++Published today (v0.2.0):
++
+ ```bash
+-go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0
++go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.2.0
+ ```
+ 
++Repo main is v0.3.0, pending tag; `@v0.3.0` will work once the
++`v0.3.0` tag is created.
++
+ ## CLI client
+ 
+ ```go
