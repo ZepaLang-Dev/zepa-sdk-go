@@ -194,6 +194,14 @@ func (c *Client) Remove(ctx context.Context, pkg string) (*RawResult, error) {
 func (c *Client) Clean(ctx context.Context, path string) (*RawResult, error) {
 	return c.RunRaw(ctx, "clean", path)
 }
+func (c *Client) PkgSearch(ctx context.Context, q string) (*RawResult, error) { return c.RunRaw(ctx, "pkg", "search", q) }
+func (c *Client) PkgInfo(ctx context.Context, name string) (*RawResult, error) { return c.RunRaw(ctx, "pkg", "info", name) }
+func (c *Client) PkgOutdated(ctx context.Context, path string) (*RawResult, error) { return c.RunRaw(ctx, "pkg", "outdated", path) }
+func (c *Client) PkgUpdate(ctx context.Context, path string) (*RawResult, error) { return c.RunRaw(ctx, "pkg", "update", path) }
+func (c *Client) PkgDoctor(ctx context.Context, path string) (*RawResult, error) { return c.RunRaw(ctx, "pkg", "doctor", path) }
+func (c *Client) Web(ctx context.Context, args ...string) (*RawResult, error) { return c.RunRaw(ctx, append([]string{"web"}, args...)...) }
+func (c *Client) DB(ctx context.Context, args ...string) (*RawResult, error) { return c.RunRaw(ctx, append([]string{"db"}, args...)...) }
+func (c *Client) NewProject(ctx context.Context, name string) (*RawResult, error) { return c.RunRaw(ctx, "new", name) }
 func (c *Client) Version(ctx context.Context) (string, error) {
 	r, err := c.RunRaw(ctx, "--version")
 	if err != nil {

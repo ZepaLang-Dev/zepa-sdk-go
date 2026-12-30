@@ -4,9 +4,9 @@ Zero-dependency Go (>=1.22) SDK for the
 [Zepa](https://zepalang-dev.github.io/Zepa-Docs/) programming language:
 CLI client with structured JSON diagnostics + AI-agent tool SDK.
 
-Status: v0.2.0. Requires a `zepa` binary on PATH (or set
-`Client.Binary`) — download Zepa v2.12.0 from
-https://github.com/hidecard/zepa/releases/tag/v2.12.0 or build from
+Status: v0.3.0. Requires a `zepa` binary on PATH (or set
+`Client.Binary`) — download Zepa v2.14.0 from
+https://github.com/hidecard/zepa/releases/tag/v2.14.0 or build from
 source. Honest status: the shipped CLI is still the Rust reference
 (`self_hosted=false`); full B4 evidence on the renamed code is still
 being re-earned, so no B4/full-green claim is made here. The AI-agent
@@ -16,7 +16,7 @@ native `[permissions]` enforcement is a later increment.
 ## Install
 
 ```bash
-go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.2.0
+go get github.com/ZepaLang-Dev/zepa-sdk-go@v0.3.0
 ```
 
 ## CLI client
