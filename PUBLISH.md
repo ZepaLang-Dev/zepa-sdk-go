@@ -1,18 +1,15 @@
 # Publish plan — zepa-sdk-go v0.3.0
 
-Go has no registry upload: publishing = pushing this tree to
-`github.com/ZepaLang-Dev/zepa-sdk-go` (main) and tagging `v0.3.0`.
-The module proxy (proxy.golang.org) and pkg.go.dev pick it up on
-first `go get`.
+Go has no registry upload: publishing = tagging `v0.3.0` on
+`github.com/ZepaLang-Dev/zepa-sdk-go` main (which already carries
+0.3.0). The module proxy (proxy.golang.org) latest is v0.2.0 today;
+it and pkg.go.dev pick up v0.3.0 on first `go get` after the tag.
 
 ## Steps (Browser / GitHub web UI, per standing rule)
-1. Upload tree preserving paths: root (`go.mod`, README, CHANGELOG,
-   LICENSE, PUBLISH.md), `zepa/` (client.go, agent.go, zepa_test.go),
-   `examples/main.go`, `.github/workflows/ci.yml`.
-   Note: web upload loses exec bits — no file here needs one.
+1. Push any pending doc fixes to main via Browser web UI (tree is
+   already on main; web upload loses exec bits — no file here needs one).
 2. Wait for CI (`.github/workflows/ci.yml`: gofmt check, `go vet`,
-   `go test ./...`) green on main. This is the first real compile —
-   the prep VM had no Go toolchain, so do not tag before CI passes.
+   `go test ./...`) green on main before tagging.
 3. Create release/tag `v0.3.0` on that main commit (GitHub Releases
    UI), notes from CHANGELOG 0.3.0. Never move the tag afterwards.
 4. Verify from a clean module:
